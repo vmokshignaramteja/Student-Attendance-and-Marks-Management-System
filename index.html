@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10263b">
+<meta name="description" content="Student attendance and marks management companion website for the DSA using C project.">
+<title>Scholar | Student Records</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#dashboard"><span class="mark">S</span><span>scholar.<small>ACADEMIC SYSTEM</small></span></a>
+  <p class="nav-label">WORKSPACE</p>
+  <nav>
+    <button class="nav active" data-view="dashboard">01&nbsp; Overview</button>
+    <button class="nav" data-view="students">02&nbsp; Students</button>
+    <button class="nav" data-view="attendance">03&nbsp; Attendance</button>
+    <button class="nav" data-view="marks">04&nbsp; Marks &amp; grades</button>
+    <button class="nav" data-view="reports">05&nbsp; Reports</button>
+    <button class="nav" data-view="laboratory">06&nbsp; DSA laboratory</button>
+  </nav>
+  <div class="side-bottom"><span class="live-dot"></span> Local workspace active<small>DSA USING C · BATCH-16</small></div>
+</aside>
+<main>
+<header class="topbar">
+  <button class="menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+  <div class="crumb">BATCH-16 <span>/</span> <b id="crumb">OVERVIEW</b></div>
+  <div class="actions"><span class="local-tag">LOCAL DATA</span><button class="small-btn" id="backupBtn">↓ Backup</button><button class="small-btn" id="restoreBtn">Restore</button><input type="file" id="restoreFile" accept="application/json" hidden></div>
+</header>
+
+<section class="view active" id="view-dashboard">
+  <div class="heading"><div><span class="eyebrow">YOUR ACADEMIC WORKSPACE</span><h1>Academic overview<span>.</span></h1><p>A clear view of student records, attendance and assessment performance.</p></div><button class="primary" data-add>＋ Add student</button></div>
+  <div class="metrics">
+    <article><label>REGISTERED STUDENTS</label><strong id="statStudents">0</strong><small>Active student records</small></article>
+    <article><label>ATTENDANCE TODAY</label><strong id="statPresent">0</strong><small>Marked present today</small></article>
+    <article><label>AVERAGE ATTENDANCE</label><strong id="statAttendance">—</strong><small>Across recorded sessions</small></article>
+    <article><label>AVERAGE MARKS</label><strong id="statMarks">—</strong><small>Latest recorded scores</small></article>
+  </div>
+  <div class="columns">
+    <article class="panel"><div class="panel-title"><div><span class="eyebrow">CLASS SNAPSHOT</span><h2>Attendance distribution</h2></div><span class="tag">CURRENT RECORDS</span></div><div id="chart" class="chart"><p class="empty">Add students and mark attendance to see the chart.</p></div></article>
+    <article class="panel"><span class="eyebrow">QUICK ACCESS</span><h2>Common tasks</h2>
+      <button class="quick" data-view="students"><b>Manage students</b><small>Add, edit and find records <span>↗</span></small></button>
+      <button class="quick" data-view="attendance"><b>Take attendance</b><small>Record daily presence <span>↗</span></small></button>
+      <button class="quick" data-view="marks"><b>Enter assessment</b><small>Update marks and grades <span>↗</span></small></button>
+      <button class="quick" data-view="laboratory"><b>Explore algorithms</b><small>Visualize DSA concepts <span>↗</span></small></button>
+    </article>
+  </div>
+  <article class="panel"><div class="panel-title"><div><span class="eyebrow">LATEST RECORDS</span><h2>Student directory</h2></div><button class="link" data-view="students">View all students ↗</button></div><div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT NAME</th><th>ATTENDANCE</th><th>MARKS</th><th>GRADE</th></tr></thead><tbody id="recentRows"><tr><td colspan="5" class="empty">No records yet. Add your first student to begin.</td></tr></tbody></table></div></article>
+</section>
+
+<section class="view" id="view-students">
+  <div class="heading"><div><span class="eyebrow">RECORD MANAGEMENT</span><h1>Students<span>.</span></h1><p>Maintain a clean directory of student academic records.</p></div><button class="primary" id="newStudent">＋ Add student</button></div>
+  <article class="panel"><div class="toolbar"><input id="search" placeholder="Search by name or roll number…"><select id="sortKey"><option value="roll">Sort: Roll number</option><option value="name">Sort: Name</option><option value="marks">Sort: Marks</option></select><button class="outline" id="mergeSort">Merge sort ↕</button></div><div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT NAME</th><th>ATTENDANCE</th><th>MARKS</th><th>GRADE</th><th>ACTIONS</th></tr></thead><tbody id="studentRows"></tbody></table></div><div class="panel-foot"><span id="studentCount">0 records</span><span>Stored on this device</span></div></article>
+  <div class="note"><b>DSA in action</b><span>Names use Linear Search. Roll lookup uses Binary Search on sorted records. Sorting uses Merge Sort.</span></div>
+</section>
+
+<section class="view" id="view-attendance">
+  <div class="heading"><div><span class="eyebrow">DAILY REGISTER</span><h1>Attendance<span>.</span></h1><p>Select a date, mark presence and review attendance percentages.</p></div><label class="date">SESSION DATE<input type="date" id="attendanceDate"></label></div>
+  <article class="panel"><div class="panel-title"><div><span class="eyebrow">CLASS REGISTER</span><h2>Mark student attendance</h2></div><span class="tag">PRESENT · ABSENT · UNMARKED</span></div><div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT NAME</th><th>OVERALL ATTENDANCE</th><th>TODAY'S STATUS</th></tr></thead><tbody id="attendanceRows"></tbody></table></div><div class="panel-foot"><span id="attendanceSummary">No attendance recorded</span><button class="primary" id="saveAttendance">Save attendance</button></div></article>
+  <div class="note"><b>Attendance logic</b><span>Each date stores one status per student. Overall percentage = present sessions ÷ recorded sessions × 100.</span></div>
+</section>
+
+<section class="view" id="view-marks">
+  <div class="heading"><div><span class="eyebrow">ASSESSMENT RECORDS</span><h1>Marks &amp; grades<span>.</span></h1><p>Enter assessment scores and review grade outcomes.</p></div><button class="primary" id="saveMarks">Save changes</button></div>
+  <article class="panel"><div class="panel-title"><div><span class="eyebrow">SCORE REGISTER</span><h2>Assessment performance</h2></div><span class="tag">OUT OF 100</span></div><div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>STUDENT NAME</th><th>MARKS / 100</th><th>GRADE</th><th>PERFORMANCE</th></tr></thead><tbody id="marksRows"></tbody></table></div><div class="panel-foot"><span>Grades: A+ ≥ 90 · A ≥ 80 · B ≥ 70 · C ≥ 60 · D ≥ 50 · F below 50</span><span id="marksSummary">0 students</span></div></article>
+</section>
+
+<section class="view" id="view-reports">
+  <div class="heading"><div><span class="eyebrow">ACADEMIC INSIGHTS</span><h1>Reports<span>.</span></h1><p>Review class performance and export your academic records.</p></div><button class="primary" id="exportCsv">Export CSV ↓</button></div>
+  <div class="metrics reports"><article><label>CLASS SIZE</label><strong id="reportSize">0</strong><small>Registered students</small></article><article><label>CLASS AVERAGE</label><strong id="reportAverage">—</strong><small>Marks out of 100</small></article><article><label>PASS RATE</label><strong id="reportPass">—</strong><small>Marks 50 and above</small></article><article><label>ATTENDANCE</label><strong id="reportAttendance">—</strong><small>Average attendance</small></article></div>
+  <article class="panel"><div class="panel-title"><div><span class="eyebrow">STUDENT-WISE SUMMARY</span><h2>Academic performance report</h2></div><button class="outline" id="printReport">Print report</button></div><div class="table-wrap"><table><thead><tr><th>ROLL NO.</th><th>NAME</th><th>CLASSES</th><th>PRESENT</th><th>ATTENDANCE</th><th>MARKS</th><th>GRADE</th></tr></thead><tbody id="reportRows"></tbody></table></div></article>
+</section>
+
+<section class="view" id="view-laboratory">
+  <div class="heading"><div><span class="eyebrow">DATA STRUCTURES &amp; ALGORITHMS</span><h1>DSA laboratory<span>.</span></h1><p>Explore the algorithms used in the C implementation of this project.</p></div><span class="tag">C LANGUAGE PROJECT</span></div>
+  <div class="algo-grid">
+    <article class="panel"><span class="eyebrow">01 / SEARCH</span><h2>Linear Search</h2><p>Checks each value one by one until a match is found.</p><div class="complexity">TIME <b>O(n)</b></div><div id="linearNodes" class="nodes"><span>12</span><span>24</span><span>31</span><span>47</span><span>58</span></div><div class="demo"><input type="number" id="linearTarget" value="47"><button class="outline" id="runLinear">Run search</button></div><p id="linearResult" class="result">Choose a target and run the search.</p></article>
+    <article class="panel"><span class="eyebrow">02 / SEARCH</span><h2>Binary Search</h2><p>Searches a sorted array by repeatedly halving the range.</p><div class="complexity">TIME <b>O(log n)</b></div><div id="binaryNodes" class="nodes"><span>12</span><span>24</span><span>31</span><span>47</span><span>58</span></div><div class="demo"><input type="number" id="binaryTarget" value="47"><button class="outline" id="runBinary">Run search</button></div><p id="binaryResult" class="result">Choose a target and run the search.</p></article>
+    <article class="panel wide"><span class="eyebrow">03 / SORTING</span><h2>Merge Sort</h2><p>Divide and conquer: split the array, sort each half, then merge the sorted halves.</p><div class="complexity">TIME <b>O(n log n)</b> &nbsp; SPACE <b>O(n)</b></div><div id="sortVisual" class="bars"><span style="height:35%">12</span><span style="height:72%">47</span><span style="height:48%">24</span><span style="height:90%">58</span><span style="height:57%">31</span><span style="height:25%">9</span></div><div class="demo"><button class="primary" id="runMerge">Animate merge sort</button><p id="mergeResult" class="result">Unsorted sample array</p></div></article>
+  </div>
+  <article class="panel"><span class="eyebrow">IMPLEMENTATION NOTES</span><h2>How the C program uses these concepts</h2><div class="three"><p><b>Array of structures</b><br>Stores each student's roll number, name, attendance and marks together.</p><p><b>Binary Search prerequisite</b><br>Records must be sorted by roll number before searching.</p><p><b>Merge Sort</b><br>The C implementation uses recursion and a temporary array.</p></div></article>
+</section>
+<footer>Scholar · Student Attendance &amp; Marks Management <span>DSA USING C · BATCH-16</span></footer>
+</main>
+</div>
+<dialog id="studentDialog"><form id="studentForm"><div class="modal-head"><div><span class="eyebrow">STUDENT DIRECTORY</span><h2 id="dialogTitle">Add student</h2></div><button type="button" class="close" id="closeDialog">×</button></div><input type="hidden" id="editId"><label>Class roll number<input id="studentRoll" type="number" min="1" required></label><label>Student name<input id="studentName" maxlength="60" required></label><div class="modal-actions"><button type="button" class="outline" id="cancelDialog">Cancel</button><button class="primary" type="submit">Save student</button></div></form></dialog>
+<div id="toast" class="toast" role="status"></div>
+</body></html>
