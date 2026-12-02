@@ -1,0 +1,7 @@
+{
+  "C_Cpp.default.cStandard": "c11",
+  "files.exclude": {
+    "**/StudentManagement.exe": true,
+    "**/students.csv": true
+  }
+}

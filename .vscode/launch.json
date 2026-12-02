@@ -1,0 +1,18 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Student Management (C)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/c-source/StudentManagement.exe",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}/c-source",
+      "externalConsole": true,
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "preLaunchTask": "Build Student Management (C)"
+    }
+  ]
+}
