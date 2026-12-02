@@ -1,0 +1,12 @@
+# Compiled outputs
+*.exe
+*.o
+*.obj
+
+# Generated local student records
+c-source/data/students.csv
+
+# Editor and operating system files
+.vscode/ipch/
+.DS_Store
+Thumbs.db
