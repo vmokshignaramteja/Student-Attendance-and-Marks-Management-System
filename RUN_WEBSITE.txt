@@ -1,0 +1,8 @@
+WEBSITE RUN INSTRUCTIONS
+
+1. Open the repository folder in VS Code.
+2. Open index.html in Chrome or Edge, or use the VS Code Live Server extension.
+3. Add sample records and explore Students, Attendance, Marks & Grades, Reports and DSA Laboratory.
+4. Use Backup / Restore to export or import website JSON data.
+
+The website stores its data in browser local storage. The C console application stores records separately in c-source/data/students.csv. These two data stores do not synchronize automatically.
