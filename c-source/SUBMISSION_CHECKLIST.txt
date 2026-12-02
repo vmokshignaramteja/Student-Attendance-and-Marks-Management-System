@@ -1,0 +1,16 @@
+C DSA PROJECT DEMONSTRATION CHECKLIST
+
+[ ] Compile using GCC without errors.
+[ ] Add at least three sample students.
+[ ] Display student records.
+[ ] Demonstrate Linear Search by name.
+[ ] Demonstrate Binary Search by roll number.
+[ ] Demonstrate Merge Sort by roll number.
+[ ] Demonstrate Merge Sort by name.
+[ ] Mark attendance for a student.
+[ ] Enter marks for a student.
+[ ] Show attendance percentage and grade report.
+[ ] Exit and restart to demonstrate CSV persistence.
+[ ] Explain time complexities during viva.
+
+Note: use sample records for public demonstrations.
